@@ -1,0 +1,573 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>ResearchBoard 포트폴리오</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1b1d2e; --sub:#5d6175; --line:#e3e4ee; --soft:#f5f5fa;
+  --brand:#6247e0; --brand-soft:#efebff; --brand-dark:#2a2350;
+  --green:#14855a; --amber:#b5650c; --amber-soft:#fff6e6;
+}
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+html,body{margin:0;background:#fff;color:var(--ink);font-family:"Noto Sans KR",sans-serif;font-size:10.5pt;line-height:1.6;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{width:210mm;height:297mm;padding:18mm 17mm 16mm;position:relative;overflow:hidden;page-break-after:always;break-after:page}
+.page:last-child{page-break-after:auto}
+.foot{position:absolute;left:17mm;right:17mm;bottom:8mm;display:flex;justify-content:space-between;font-size:8pt;color:#9a9db0;border-top:1px solid var(--line);padding-top:2.5mm}
+h1,h2,h3,h4{margin:0;line-height:1.3}
+.kicker{font-size:8.5pt;font-weight:700;letter-spacing:.14em;color:var(--brand);text-transform:uppercase}
+.ptitle{font-size:20pt;font-weight:900;margin:1mm 0 1.5mm}
+.lead{color:var(--sub);margin:0 0 6mm;font-size:10pt}
+h3{font-size:12pt;font-weight:700;margin:5mm 0 2.5mm;display:flex;align-items:center;gap:2mm}
+h3::before{content:"";width:3px;height:12pt;background:var(--brand);border-radius:2px}
+p{margin:0 0 2.5mm}
+.muted{color:var(--sub)}
+.small{font-size:8.8pt}
+.tag{display:inline-block;font-size:8pt;font-weight:700;padding:.4mm 2.2mm;border-radius:99px;background:var(--brand-soft);color:var(--brand)}
+.tag.g{background:#e3f5ec;color:var(--green)} .tag.a{background:var(--amber-soft);color:var(--amber)} .tag.n{background:#eef0f4;color:#4b5064}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:4mm}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:3.5mm}
+.card{border:1px solid var(--line);border-radius:3mm;padding:4mm 4.5mm;background:#fff}
+.card.soft{background:var(--soft);border-color:transparent}
+.card h4{font-size:10.5pt;margin-bottom:1.5mm}
+table{width:100%;border-collapse:collapse;font-size:9pt}
+th,td{border-bottom:1px solid var(--line);padding:1.8mm 2.2mm;text-align:left;vertical-align:top}
+th{background:var(--soft);font-weight:700;color:#3a3d52;font-size:8.6pt}
+td.c,th.c{text-align:center}
+code,.mono{font-family:"JetBrains Mono",monospace;font-size:8.2pt}
+code{background:var(--soft);padding:.2mm 1.2mm;border-radius:1mm;color:#3b2fa0}
+.shot{border:1px solid var(--line);border-radius:2.5mm;overflow:hidden;background:#f6f7fb;box-shadow:0 1.5mm 4mm rgba(30,20,90,.07)}
+.shot img{display:block;width:100%}
+.cap{font-size:8.3pt;color:var(--sub);margin-top:1.5mm}
+.cap b{color:var(--brand)}
+ul.clean{margin:0;padding-left:4.5mm} ul.clean li{margin-bottom:1mm}
+.callout{border-left:3px solid var(--brand);background:var(--brand-soft);padding:3mm 4mm;border-radius:0 2mm 2mm 0;font-size:9.5pt}
+.callout.amber{border-color:var(--amber);background:var(--amber-soft)}
+.score{display:inline-flex;align-items:center;justify-content:center;min-width:12mm;height:6mm;border-radius:99px;background:var(--brand);color:#fff;font-weight:700;font-size:8.5pt}
+.check{color:var(--green);font-weight:900}
+
+/* cover */
+.cover{background:linear-gradient(155deg,#1d1a3a 0%,#2a2350 55%,#4a35b8 130%);color:#fff;padding:0}
+.cover .in{padding:30mm 20mm 0}
+.cover .logo{display:flex;align-items:center;gap:4mm;font-size:15pt;font-weight:700}
+.cover .logo i{width:13mm;height:13mm;border-radius:3.5mm;background:linear-gradient(135deg,#8a6cff,#c26bff);display:flex;align-items:center;justify-content:center;font-style:normal;font-size:16pt}
+.cover h1{font-size:34pt;font-weight:900;margin:26mm 0 4mm;letter-spacing:-.01em}
+.cover .sub{font-size:13pt;color:#cfc8ff;max-width:150mm;line-height:1.65}
+.cover .chips{display:flex;flex-wrap:wrap;gap:2mm;margin-top:9mm}
+.cover .chips span{border:1px solid rgba(255,255,255,.25);padding:1mm 3.5mm;border-radius:99px;font-size:9pt;color:#e8e4ff}
+.cover .shotwrap{position:absolute;left:20mm;right:0;top:150mm;height:147mm;overflow:hidden;border-radius:4mm 0 0 0}
+.cover .shotwrap img{width:125%;max-width:none;display:block}
+.cover .meta{position:absolute;right:20mm;top:30mm;text-align:right;font-size:9pt;color:#bdb5f2;line-height:1.9}
+.cover .meta b{color:#fff}
+
+/* architecture */
+.arch{display:grid;grid-template-columns:1fr 9mm 1.25fr 9mm 1fr;align-items:stretch;gap:0}
+.arch .box{border:1.5px solid var(--line);border-radius:3mm;padding:3.5mm;background:#fff}
+.arch .box.main{border-color:var(--brand);background:#faf9ff}
+.arch .box h4{font-size:10pt;margin-bottom:1mm}
+.arch .box .t{font-size:8pt;color:var(--sub)}
+.arch .box ul{margin:1.5mm 0 0;padding-left:4mm;font-size:8.4pt}
+.arrow{display:flex;align-items:center;justify-content:center;color:var(--brand);font-size:14pt;font-weight:900}
+.mod{display:inline-block;font-family:"JetBrains Mono",monospace;font-size:7.6pt;background:var(--soft);border-radius:1mm;padding:.2mm 1.4mm;margin:.6mm .4mm}
+
+/* flow */
+.flow{display:flex;gap:2mm;align-items:stretch}
+.flow .st{flex:1;background:var(--soft);border-radius:2.5mm;padding:3mm;font-size:8.6pt;position:relative}
+.flow .st b{display:block;font-size:9.4pt;margin-bottom:.8mm;color:var(--brand-dark)}
+.flow .st .n{position:absolute;top:-2.5mm;left:3mm;background:var(--brand);color:#fff;border-radius:99px;width:5mm;height:5mm;font-size:7.5pt;display:flex;align-items:center;justify-content:center;font-weight:700}
+
+/* ERD */
+.erd{display:grid;grid-template-columns:repeat(4,1fr);gap:3mm}
+.erd .grp{border-radius:3mm;padding:2.5mm;background:var(--soft)}
+.erd .grp>.gh{font-size:8pt;font-weight:700;color:var(--sub);margin:0 0 1.8mm 1mm;letter-spacing:.05em}
+.tbl{background:#fff;border:1px solid #d9dbe8;border-radius:2mm;margin-bottom:2.2mm;overflow:hidden}
+.tbl:last-child{margin-bottom:0}
+.tbl .tn{background:var(--brand-dark);color:#fff;font-family:"JetBrains Mono",monospace;font-size:8pt;font-weight:600;padding:1mm 2mm}
+.tbl .cols{padding:1.2mm 2mm;font-family:"JetBrains Mono",monospace;font-size:7pt;line-height:1.55;color:#3d4055}
+.tbl .cols .pk{color:var(--amber);font-weight:600}
+.tbl .cols .fk{color:var(--brand);font-weight:600}
+.tbl .d{font-family:"Noto Sans KR";font-size:7.4pt;color:var(--sub);padding:0 2mm 1.2mm}
+pre{margin:0;background:#1d1b30;color:#e6e3ff;border-radius:2.5mm;padding:3.5mm 4mm;font-family:"JetBrains Mono",monospace;font-size:7.6pt;line-height:1.6;white-space:pre-wrap;word-break:break-all}
+pre .k{color:#ff9fd3} pre .s{color:#a8e6a1} pre .c{color:#8a86ad}
+.toc{display:grid;grid-template-columns:1fr;gap:0}
+.toc .row{display:flex;align-items:baseline;gap:3mm;padding:2.3mm 0;border-bottom:1px dashed var(--line)}
+.toc .no{font-weight:900;color:var(--brand);width:8mm}
+.toc .tt{font-weight:700}
+.toc .ds{color:var(--sub);font-size:8.8pt;flex:1}
+.toc .pg{color:var(--sub);font-size:9pt}
+.tight .card{padding:3mm 4mm}.tight h3{margin:4mm 0 2mm}.tight .lead{margin-bottom:4mm}.tight td,.tight th{padding:1.4mm 2mm}
+.shot.fix img{height:100%;object-fit:cover;object-position:top left}
+</style>
+</head>
+<body>
+
+<!-- ============ 1. COVER ============ -->
+<section class="page cover">
+  <div class="in">
+    <div class="logo"><i>✦</i>ResearchBoard</div>
+    <h1>관심 주제 리서치를<br>한곳에 모으고, 근거로 정리하다</h1>
+    <div class="sub">검색어 하나로 웹 자료를 수집·중복 정리·DB 저장하고, 로컬 AI가 원문 근거가 연결된 요약을 만들어 주는 개인용 리서치 웹사이트</div>
+    <div class="chips">
+      <span>Spring Boot 4 · Java 21</span><span>SQLite · 13개 테이블</span><span>React 19 + TypeScript</span><span>Ollama 로컬 LLM</span><span>Serper 검색 API</span>
+    </div>
+  </div>
+  <div class="meta">
+    <div>웹 서버 프로그래밍 포트폴리오</div>
+    <div>2026. 12</div>
+    <div style="margin-top:6mm">학번 <b>__________</b></div>
+    <div>이름 <b>__________</b></div>
+  </div>
+  <div class="shotwrap"><img src="../최종발표/화면캡처/10-main-feed.png"></div>
+</section>
+
+<!-- ============ 2. TOC + RUBRIC ============ -->
+<section class="page">
+  <div class="kicker">Contents</div>
+  <div class="ptitle">목차와 평가 기준 대응</div>
+  <p class="lead">이 포트폴리오는 과제의 네 가지 평가 항목 순서대로 구성했습니다. 각 기준이 어느 페이지의 어떤 구현으로 충족되는지 아래 표에 먼저 정리합니다.</p>
+
+  <div class="toc">
+    <div class="row"><span class="no">01</span><span class="tt">웹 사이트 기획</span><span class="ds">주제 선정 배경 · 목적 · 목표 · 기능 구성</span><span class="pg">p.3</span></div>
+    <div class="row"><span class="no">02</span><span class="tt">시스템 구성</span><span class="ds">아키텍처 · 기술 스택 · 처리 흐름</span><span class="pg">p.4</span></div>
+    <div class="row"><span class="no">03</span><span class="tt">서버 프로그램 기능 구현</span><span class="ds">동적 메뉴 7개 · REST API · 폼 입력 처리</span><span class="pg">p.5–8</span></div>
+    <div class="row"><span class="no">04</span><span class="tt">데이터베이스 연동</span><span class="ds">ERD 13개 테이블 · 동적 데이터 처리 · SQL</span><span class="pg">p.9–10</span></div>
+    <div class="row"><span class="no">05</span><span class="tt">사용자 인터페이스</span><span class="ds">CSS 디자인 시스템 · JavaScript(TypeScript) 상호작용</span><span class="pg">p.11</span></div>
+    <div class="row"><span class="no">06</span><span class="tt">검증과 회고</span><span class="ds">자동화 테스트 · 개발 과정 · 배운 점</span><span class="pg">p.12</span></div>
+  </div>
+
+  <h3>평가 기준별 충족 내용</h3>
+  <table>
+    <tr><th style="width:24%">항목</th><th>평가 기준</th><th>이 프로젝트에서의 구현</th><th class="c" style="width:11%">배점</th></tr>
+    <tr><td rowspan="2"><b>1. 주제 기반<br>웹 사이트 기획</b></td><td>목적과 목표가 분명한가</td><td>“흩어진 웹 자료를 근거와 함께 정리” — 목표 4가지를 정량 기준으로 명시 (p.3)</td><td class="c" rowspan="2"><span class="score">20</span></td></tr>
+    <tr><td>목표에 맞는 세부 기능</td><td>목표 ↔ 기능 매핑표로 수집·정리·분석·기록 기능 연결 (p.3)</td></tr>
+    <tr><td rowspan="3"><b>2. 서버 프로그램<br>기능 구현</b></td><td>정적 페이지 외 동적 기능 (20)</td><td>Spring Boot REST API <b>24개</b> 엔드포인트, 비동기 검색 작업자, AI 작업 큐 (p.5)</td><td class="c" rowspan="3"><span class="score">40</span></td></tr>
+    <tr><td>동적 메뉴 5개 이상 (10)</td><td><b>7개</b> 메뉴: 검색·수집 / 리서치 피드 / 주제 분석 / 읽기 보관함 / 자료 상세 / 자료 목록 / 요약 모음 (p.5–6)</td></tr>
+    <tr><td>폼으로 입력 받아 처리 (10)</td><td><b>7종</b> 폼: 검색, 주제 생성, 제목 검색, 메모, 원문 붙여넣기, 요약 질문, 통계 조건 (p.7–8)</td></tr>
+    <tr><td rowspan="2"><b>3. 데이터베이스 연동</b></td><td>DB 연동 동적 처리 (20)</td><td>SQLite + Spring JDBC, 마이그레이션 12단계, 트랜잭션·낙관적 잠금 (p.9–10)</td><td class="c" rowspan="2"><span class="score">30</span></td></tr>
+    <tr><td>테이블 3개 이상 (10)</td><td><b>13개</b> 테이블 (topic, search_run, document, search_hit, reading_state …)</td></tr>
+    <tr><td><b>4. 편리한 UI</b></td><td>CSS·JavaScript 사용</td><td>CSS 약 1,070줄 + TypeScript/React 약 3,550줄, 반응형·로딩·빈 상태 처리 (p.11)</td><td class="c"><span class="score">10</span></td></tr>
+  </table>
+  <div class="foot"><span>ResearchBoard · 웹 서버 프로그래밍 포트폴리오</span><span>2</span></div>
+</section>
+
+<!-- ============ 3. PLANNING ============ -->
+<section class="page tight">
+  <div class="kicker">01 · Planning</div>
+  <div class="ptitle">웹 사이트 기획</div>
+  <p class="lead">관심 주제에 대해 조사할 때 겪는 반복 작업을 줄이고, AI 요약을 쓰더라도 “어디에 그렇게 쓰여 있는지”를 항상 되짚을 수 있게 하는 것이 출발점입니다.</p>
+
+  <div class="grid2">
+    <div class="card soft">
+      <h4>문제 상황</h4>
+      <ul class="clean small">
+        <li>같은 주제를 여러 번 검색하면 <b>이미 본 자료가 반복</b>되고, 어떤 자료를 읽었는지 기억나지 않는다.</li>
+        <li>탭·북마크·메모가 흩어져 있어 <b>나중에 다시 찾기 어렵다</b>.</li>
+        <li>AI 요약은 편하지만 <b>원문 근거 없이 지어낸 내용</b>이 섞일 수 있다.</li>
+        <li>외부 유료 AI에 조사 내용을 보내는 것이 부담스럽다.</li>
+      </ul>
+    </div>
+    <div class="card" style="border-color:var(--brand)">
+      <h4 style="color:var(--brand)">사이트 목적</h4>
+      <p class="small" style="margin:0">관심 키워드로 찾은 웹 정보를 <b>수집 → 중복 정리 → 저장</b>하고, 출처를 공식·사용자·기타로 구분하며, <b>원문 근거가 연결된 AI 요약</b>과 읽기 기록을 로컬 DB에 보관하는 개인용 리서치 웹사이트를 만든다.</p>
+      <div style="margin-top:3mm" class="small muted">대상 사용자: 과제·취미·업무로 특정 주제를 꾸준히 조사하는 개인</div>
+    </div>
+  </div>
+
+  <h3>목표 (측정 가능한 기준)</h3>
+  <div class="grid2">
+    <div class="card"><span class="tag">목표 1</span><h4 style="margin-top:1.5mm">한 번의 검색으로 충분한 자료 확보</h4><p class="small muted" style="margin:0">검색 1회당 최대 5페이지(약 50건) 수집, 본문은 공개 페이지 → 추출 API 순으로 자동 확보</p></div>
+    <div class="card"><span class="tag">목표 2</span><h4 style="margin-top:1.5mm">같은 자료는 한 번만 저장</h4><p class="small muted" style="margin:0">URL 정규화 + 본문 해시로 중복 판정, 검색마다 신규·기존·중복 건수 표시</p></div>
+    <div class="card"><span class="tag">목표 3</span><h4 style="margin-top:1.5mm">근거 없는 AI 문장은 보여주지 않기</h4><p class="small muted" style="margin:0">모든 요약 문장에 [근거 n] 인용을 붙이고, 원문에 없는 인용은 서버에서 거부</p></div>
+    <div class="card"><span class="tag">목표 4</span><h4 style="margin-top:1.5mm">다시 찾기 쉬운 개인 기록</h4><p class="small muted" style="margin:0">읽음·나중에 읽기·즐겨찾기·보관·메모·주제 연결을 DB에 저장하고 통계로 확인</p></div>
+  </div>
+
+  <h3>목표 ↔ 세부 기능 구성</h3>
+  <table>
+    <tr><th style="width:22%">기능 영역</th><th>세부 기능</th><th class="c" style="width:16%">관련 목표</th><th style="width:18%">메뉴</th></tr>
+    <tr><td><b>검색·수집</b></td><td>관심 주제 생성/선택, 검색어 입력, 비동기 수집 진행 단계 표시, 하루 호출 한도(200회) 관리</td><td class="c">1</td><td>검색·수집</td></tr>
+    <tr><td><b>정리·분류</b></td><td>URL 정규화·중복 판정, 공식/사용자/기타 출처 분류와 분류 근거, 본문 추출 상태 기록</td><td class="c">2</td><td>리서치 피드, 자료 목록</td></tr>
+    <tr><td><b>AI 분석</b></td><td>자료별 구조화 요약(핵심 주장·직접 근거·한계), 여러 자료 교차 정리(공통점/차이/확인 필요), 질문 답변</td><td class="c">3</td><td>자료 상세, 요약 모음</td></tr>
+    <tr><td><b>개인 기록</b></td><td>읽기 상태·즐겨찾기·나중에 읽기·보관, 메모 저장(버전 관리), 주제 보관함 연결</td><td class="c">4</td><td>읽기 보관함, 자료 상세</td></tr>
+    <tr><td><b>통계</b></td><td>기간·주제별 검색 횟수, 수집·신규·중복, 읽음 비율, 일별 흐름 차트, 검색 이력 삭제</td><td class="c">1·2·4</td><td>주제 분석</td></tr>
+  </table>
+  <div class="callout amber small" style="margin-top:4mm"><b>범위 결정</b> — 다중 사용자 계정, 클라우드 배포, 로그인·유료벽 우회, 외부 유료 AI 자동 전환은 의도적으로 제외했습니다. 개인 PC에서 안전하게 동작하는 것이 우선입니다.</div>
+  <div class="foot"><span>01 · 웹 사이트 기획</span><span>3</span></div>
+</section>
+
+<!-- ============ 4. ARCHITECTURE ============ -->
+<section class="page">
+  <div class="kicker">02 · Architecture</div>
+  <div class="ptitle">시스템 구성</div>
+  <p class="lead">브라우저는 화면만 담당하고, 모든 데이터 처리는 Spring Boot 서버 프로그램이 수행합니다. 서버는 외부 검색 API, 로컬 AI, SQLite DB를 연결하는 중심 역할을 합니다.</p>
+
+  <div class="arch">
+    <div class="box">
+      <h4>프론트엔드</h4><div class="t">React 19 · TypeScript · Vite</div>
+      <ul><li>7개 화면 라우팅</li><li>React Query로 서버 상태 캐시·폴링</li><li>CSS 디자인 토큰</li><li>포트 5179</li></ul>
+    </div>
+    <div class="arrow">⇄</div>
+    <div class="box main">
+      <h4>백엔드 서버 프로그램</h4><div class="t">Spring Boot 4.1 · Java 21 · 포트 18089</div>
+      <div style="margin-top:2mm">
+        <span class="mod">search</span><span class="mod">topic</span><span class="mod">document</span><span class="mod">reading</span><span class="mod">ai</span><span class="mod">stats</span><span class="mod">provider</span><span class="mod">health</span><span class="mod">common</span>
+      </div>
+      <ul><li>REST 컨트롤러 8개 · 엔드포인트 24개</li><li>SearchWorker: 백그라운드 수집 스레드</li><li>입력 검증 · 공통 예외 처리(ApiException)</li></ul>
+    </div>
+    <div class="arrow">⇄</div>
+    <div class="box">
+      <h4>데이터 · 외부 연동</h4><div class="t">JDBC · HTTP</div>
+      <ul><li><b>SQLite</b> research.db (13 테이블)</li><li><b>Serper</b> 검색·본문 추출 API</li><li><b>Ollama</b> 로컬 LLM (qwen3-vl:8b)</li><li>공개 페이지 직접 요청(robots.txt 준수)</li></ul>
+    </div>
+  </div>
+
+  <h3>검색 한 번의 서버 처리 흐름</h3>
+  <div class="flow" style="margin-top:4mm">
+    <div class="st"><span class="n">1</span><b>요청 접수</b><code>POST /api/search-sessions</code><br>search_run 생성, 상태 QUEUED</div>
+    <div class="st"><span class="n">2</span><b>외부 검색</b>Serper로 최대 5페이지 요청, provider_budget 차감</div>
+    <div class="st"><span class="n">3</span><b>저장·분류</b>document / search_hit 저장, 출처 분류, 본문 확보</div>
+    <div class="st"><span class="n">4</span><b>중복 정리</b>URL 정규화 + 본문 해시로 document_identity 대조</div>
+    <div class="st"><span class="n">5</span><b>완료</b>SUCCEEDED · 신규/기존/중복 집계 저장, 화면은 폴링으로 갱신</div>
+  </div>
+
+  <div class="grid2" style="margin-top:6mm">
+    <div>
+      <h3 style="margin-top:0">기술 스택</h3>
+      <table>
+        <tr><th style="width:30%">구분</th><th>사용 기술</th></tr>
+        <tr><td>서버</td><td>Java 21, Spring Boot 4.1 (Web, Validation, JDBC)</td></tr>
+        <tr><td>DB</td><td>SQLite 3 (sqlite-jdbc), SQL 마이그레이션 12개</td></tr>
+        <tr><td>화면</td><td>React 19, TypeScript, React Router, TanStack Query</td></tr>
+        <tr><td>스타일</td><td>순수 CSS (변수·그리드·미디어 쿼리)</td></tr>
+        <tr><td>외부</td><td>Serper API, Ollama, jsoup(본문 추출)</td></tr>
+        <tr><td>테스트</td><td>JUnit 5 + Spring Boot Test (99개)</td></tr>
+      </table>
+    </div>
+    <div>
+      <h3 style="margin-top:0">설계에서 신경 쓴 점</h3>
+      <ul class="clean small">
+        <li><b>비동기 처리</b> — 검색은 수십 초가 걸리므로 요청은 즉시 응답하고, 작업자가 백그라운드에서 수집. 화면은 단계별 진행 상황을 표시.</li>
+        <li><b>중복 요청 방지</b> — 같은 주제·검색어가 진행 중이면 기존 세션을 돌려주고, 부분 고유 인덱스로 DB에서도 두 번째 실행을 막음.</li>
+        <li><b>안전한 외부 요청</b> — 내부망 주소 차단(UrlSafety), robots.txt 확인, 하루 호출 상한.</li>
+        <li><b>AI와 원문 분리</b> — AI 결과는 ai_job에 따로 저장, 원문 데이터는 절대 덮어쓰지 않음.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span>02 · 시스템 구성</span><span>4</span></div>
+</section>
+
+<!-- ============ 5. DYNAMIC MENUS ============ -->
+<section class="page">
+  <div class="kicker">03 · Server Program</div>
+  <div class="ptitle">동적 기능 메뉴 (7개)</div>
+  <p class="lead">모든 메뉴는 HTML을 미리 만들어 두지 않고, 서버 API가 DB에서 조회한 데이터로 화면을 매번 새로 구성합니다. 데이터가 바뀌면 같은 메뉴라도 내용이 달라집니다.</p>
+
+  <table>
+    <tr><th style="width:4%" class="c">#</th><th style="width:16%">메뉴</th><th style="width:14%">경로</th><th>동적으로 처리하는 내용</th><th style="width:27%">사용 API</th></tr>
+    <tr><td class="c">1</td><td><b>검색·수집</b></td><td><code>/search</code></td><td>주제 선택·생성, 검색 실행, 수집 단계(접수→검색→저장→중복→AI) 실시간 표시, 결과 목록</td><td><code>POST /api/search-sessions</code><br><code>GET …/{id}</code>, <code>…/{id}/results</code></td></tr>
+    <tr><td class="c">2</td><td><b>리서치 피드</b></td><td><code>/feed</code></td><td>출처 유형별 탭(공식/사용자/기타/읽지 않음)과 건수, 즐겨찾기 토글, 자료별 AI 분석 실행</td><td><code>GET /api/documents</code><br><code>POST /api/ai/documents/{id}</code></td></tr>
+    <tr><td class="c">3</td><td><b>주제 분석</b></td><td><code>/stats</code></td><td>기간·주제별 검색 횟수·수집·신규·중복·읽음 비율 집계, 일별 흐름 차트, 검색 이력 삭제</td><td><code>GET /api/stats</code>, <code>…/history</code><br><code>DELETE /api/search-sessions/{id}</code></td></tr>
+    <tr><td class="c">4</td><td><b>읽기 보관함</b></td><td><code>/library</code></td><td>주제별 보관 카드, 읽지 않음·나중에 읽기·즐겨찾기 필터와 정렬, 보관 해제</td><td><code>GET /api/documents?saved=…</code><br><code>PATCH …/{id}/reading</code></td></tr>
+    <tr><td class="c">5</td><td><b>자료 상세</b></td><td><code>/documents/:id</code></td><td>검색 요약·공개 본문 탭, AI 구조화 요약, 읽기 상태 변경, 주제 연결, 메모 저장</td><td><code>GET /api/documents/{id}</code><br><code>PUT …/{id}/note</code></td></tr>
+    <tr><td class="c">6</td><td><b>자료 목록</b></td><td><code>/documents</code></td><td>전체 수집 자료의 제목 검색, 출처·읽기 상태 필터, 페이지 나누기</td><td><code>GET /api/documents?title=&amp;page=</code></td></tr>
+    <tr><td class="c">7</td><td><b>요약 모음</b></td><td><code>/brief</code></td><td>분석 완료 자료를 최대 5개 골라 공통점/차이/확인 필요로 교차 정리, 질문에 근거 기반 답변</td><td><code>POST /api/ai/briefs</code><br><code>POST …/briefs/{id}/synthesis</code></td></tr>
+  </table>
+
+  <div class="grid2" style="margin-top:5mm">
+    <div>
+      <div class="shot fix" style="height:62mm"><img src="../최종발표/화면캡처/02-search-results.png"></div>
+      <div class="cap"><b>① 검색·수집</b> — 검색 세션의 처리 단계와 발견·신규·기존·중복 건수가 서버 상태에 따라 갱신됩니다.</div>
+    </div>
+    <div>
+      <div class="shot fix" style="height:62mm"><img src="../최종발표/화면캡처/05b-stats-history.png"></div>
+      <div class="cap"><b>③ 주제 분석</b> — DB에 쌓인 검색 이력을 기간 조건으로 조회하고, 이력 단위로 삭제할 수 있습니다.</div>
+    </div>
+  </div>
+  <div class="foot"><span>03 · 서버 프로그램 기능 구현</span><span>5</span></div>
+</section>
+
+<!-- ============ 6. SCREENS ============ -->
+<section class="page">
+  <div class="kicker">03 · Server Program</div>
+  <div class="ptitle">주요 화면</div>
+  <p class="lead">리서치 피드와 자료 상세는 수집된 자료, AI 분석 결과, 사용자 기록을 서로 다른 테이블에서 가져와 한 화면에 결합합니다.</p>
+  <div class="shot"><img src="../최종발표/화면캡처/10-main-feed.png"></div>
+  <div class="cap"><b>② 리서치 피드</b> — 상단은 AI 주제 브리프(요약 모음), 아래는 출처 유형 탭과 자료 카드. 오른쪽에는 마지막 검색 결과 요약과 Ollama 분석 진행률이 표시됩니다. “AI 분석하기” 버튼은 서버의 AI 작업 큐에 요청을 넣습니다.</div>
+
+  <div class="grid3" style="margin-top:5mm">
+    <div><div class="shot"><img src="../최종발표/화면캡처/07a-analyze-before.png"></div><div class="cap">분석 전 — “AI 분석하기”</div></div>
+    <div><div class="shot"><img src="../최종발표/화면캡처/07b-analyze-running.png"></div><div class="cap">분석 중 — 서버 작업 상태 폴링</div></div>
+    <div><div class="shot"><img src="../최종발표/화면캡처/07c-analyze-done.png"></div><div class="cap">분석 완료 — 핵심 주장·근거·한계 건수</div></div>
+  </div>
+  <div class="callout small" style="margin-top:5mm">같은 버튼이 <b>ai_job 테이블의 상태(QUEUED → RUNNING → SUCCEEDED)</b>에 따라 세 가지 모습으로 바뀝니다. 페이지를 새로고침해도 DB에 저장된 상태가 그대로 복원됩니다.</div>
+  <div class="foot"><span>03 · 서버 프로그램 기능 구현</span><span>6</span></div>
+</section>
+
+<!-- ============ 7. DETAIL SCREEN ============ -->
+<section class="page">
+  <div class="kicker">03 · Server Program</div>
+  <div class="ptitle">자료 상세 · 요약 모음</div>
+  <p class="lead">AI 요약의 모든 문장은 [근거 n] 번호로 원문 인용과 연결됩니다. 서버는 원문에 존재하지 않는 인용을 포함한 AI 응답을 저장하지 않습니다.</p>
+  <div class="grid2" style="grid-template-columns:1.55fr 1fr">
+    <div>
+      <div class="shot fix" style="height:92mm"><img src="../최종발표/화면캡처/11-main-detail.png"></div>
+      <div class="cap"><b>⑤ 자료 상세</b> — 출처 제공 요약과 AI 구조화 요약을 분리 표시. 오른쪽 “이 자료에서 할 일”은 reading_state를 즉시 갱신합니다.</div>
+    </div>
+    <div>
+      <div class="shot fix" style="height:92mm"><img src="../최종발표/화면캡처/03c-detail-actions.png"></div>
+      <div class="cap">읽음·나중에 읽기·즐겨찾기·보관 토글 → <code>PATCH /api/documents/{id}/reading</code></div>
+    </div>
+  </div>
+  <div style="margin-top:5mm">
+    <div class="shot fix" style="height:92mm"><img src="../최종발표/화면캡처/04-brief.png"></div>
+    <div class="cap"><b>⑦ 요약 모음</b> — 사용자가 고른 자료 4건을 교차 정리하고, 질문에 근거 번호(1·2·3)가 달린 답을 보여줍니다. 결과 스냅샷은 topic_brief 테이블에 저장되어 다시 열 수 있습니다.</div>
+  </div>
+  <div class="foot"><span>03 · 서버 프로그램 기능 구현</span><span>7</span></div>
+</section>
+
+<!-- ============ 8. FORMS ============ -->
+<section class="page">
+  <div class="kicker">03 · Server Program</div>
+  <div class="ptitle">폼 입력값 처리 (7종)</div>
+  <p class="lead">사용자가 &lt;form&gt;에 입력한 값은 브라우저에서 1차 검사 후 서버로 전송되고, 서버는 다시 검증한 뒤 DB에 반영합니다. 잘못된 입력은 한국어 오류 메시지로 돌려줍니다.</p>
+
+  <table>
+    <tr><th style="width:4%" class="c">#</th><th style="width:16%">폼</th><th style="width:25%">입력 항목</th><th>서버 처리</th><th style="width:15%">저장 테이블</th></tr>
+    <tr><td class="c">1</td><td><b>새 검색</b></td><td>검색어(1–200자), 관심 주제</td><td>주제 존재·길이 검사 후 검색 세션 생성(202 Accepted) → 백그라운드 수집. 같은 검색이 진행 중이면 새로 만들지 않고 기존 세션 반환</td><td>search_run, search_hit, document</td></tr>
+    <tr><td class="c">2</td><td><b>관심 주제 만들기</b></td><td>주제 이름(1–100자), 기본 검색어</td><td>길이·중복 검사 후 주제 생성</td><td>topic</td></tr>
+    <tr><td class="c">3</td><td><b>저장 자료 제목 찾기</b></td><td>제목 키워드</td><td>LIKE 조건 조회 + 페이지 나누기 (한글 IME 조합 중 전송 방지)</td><td>document</td></tr>
+    <tr><td class="c">4</td><td><b>메모</b></td><td>메모 본문(최대 20,000자), 버전</td><td>버전이 일치할 때만 저장(낙관적 잠금) → 다른 탭과 충돌 감지</td><td>user_note</td></tr>
+    <tr><td class="c">5</td><td><b>원문 붙여넣기</b></td><td>본문 텍스트(최소 길이 검사)</td><td>본문 자동 확보 실패 시 사용자가 직접 입력, 저장 후 AI 분석</td><td>document, ai_job</td></tr>
+    <tr><td class="c">6</td><td><b>요약 모음 질문</b></td><td>자료 선택(최대 5), 질문</td><td>선택 자료의 AI 결과를 모아 교차 정리, 근거 있는 답만 반환</td><td>topic_brief</td></tr>
+    <tr><td class="c">7</td><td><b>주제·기간 조건</b></td><td>주제, 시작일, 종료일</td><td>조건별 집계 SQL 실행 후 통계 반환</td><td>(조회) 6개 테이블 조인</td></tr>
+  </table>
+
+  <div class="grid2" style="margin-top:5mm">
+    <div>
+      <div class="shot"><img src="../최종발표/화면캡처/01-search-input.png"></div>
+      <div class="cap"><b>폼 1·2</b> — 검색어 입력과 관심 주제 선택, “새 관심 주제 만들기” 폼</div>
+    </div>
+    <div>
+<pre><span class="c">// SearchPage.tsx — 폼 제출 처리</span>
+&lt;form className=<span class="s">"search-form"</span> onSubmit={submit}&gt;
+  &lt;input value={query} maxLength={200} .../&gt;
+  &lt;button&gt;검색하기&lt;/button&gt;
+&lt;/form&gt;
+
+<span class="c">// SearchController.java — 서버 수신</span>
+<span class="k">@PostMapping @ResponseStatus</span>(HttpStatus.ACCEPTED)
+Run create(<span class="k">@RequestBody</span> Request request){
+  <span class="k">return</span> service.start(request.topicId(),
+      request.query(), request.requestKey());
+}</pre>
+    </div>
+  </div>
+  <h3>메모 저장 — 동시 수정 충돌 방지</h3>
+<pre><span class="c">-- UserRecords.java : 버전이 같을 때만 갱신, 0행이면 409 NOTE_VERSION_CONFLICT 응답</span>
+<span class="k">UPDATE</span> user_note <span class="k">SET</span> text=?, version=version+1, updated_at=?
+ <span class="k">WHERE</span> document_id=? <span class="k">AND</span> version=?</pre>
+  <div class="foot"><span>03 · 서버 프로그램 기능 구현</span><span>8</span></div>
+</section>
+
+<!-- ============ 9. ERD ============ -->
+<section class="page">
+  <div class="kicker">04 · Database</div>
+  <div class="ptitle">데이터베이스 설계 (13개 테이블)</div>
+  <p class="lead">SQLite 파일 DB를 사용하며, 서버 시작 시 <code>db/001_core.sql</code> ~ <code>012_*.sql</code> 마이그레이션을 순서대로 적용해 스키마를 만듭니다. 기능 영역별로 네 그룹으로 나뉩니다.</p>
+
+  <div class="erd">
+    <div class="grp"><div class="gh">검색 · 수집</div>
+      <div class="tbl"><div class="tn">topic</div><div class="cols"><span class="pk">id PK</span><br>name · query<br>created_at</div><div class="d">관심 주제</div></div>
+      <div class="tbl"><div class="tn">search_run</div><div class="cols"><span class="pk">id PK</span><br><span class="fk">topic_id FK</span><br>query · provider<br>status · raw_count<br>discovered_count<br>started_at · finished_at</div><div class="d">검색 세션(작업) 1회</div></div>
+      <div class="tbl"><div class="tn">search_hit</div><div class="cols"><span class="pk">id PK</span><br><span class="fk">run_id FK</span> · <span class="fk">document_id FK</span><br>rank · snippet</div><div class="d">검색 결과 ↔ 자료 연결</div></div>
+      <div class="tbl"><div class="tn">provider_budget</div><div class="cols">window_day · attempts</div><div class="d">하루 API 호출 한도</div></div>
+    </div>
+    <div class="grp"><div class="gh">자료 · 중복 정리</div>
+      <div class="tbl"><div class="tn">document</div><div class="cols"><span class="pk">id PK</span><br>original_url<br>normalized_url<br>title · source_type<br>content_text<br>content_hash<br>extraction_status</div><div class="d">수집 자료 본체</div></div>
+      <div class="tbl"><div class="tn">document_identity</div><div class="cols"><span class="pk">normalized_url PK</span><br><span class="fk">document_id FK</span></div><div class="d">정규화 URL → 대표 자료</div></div>
+      <div class="tbl"><div class="tn">document_url</div><div class="cols"><span class="pk">id PK</span> · <span class="fk">document_id FK</span><br>url · matched_by</div><div class="d">같은 자료의 다른 주소</div></div>
+      <div class="tbl"><div class="tn">document_duplicate_candidate</div><div class="cols"><span class="fk">left_id · right_id FK</span><br>reason · status</div><div class="d">검토가 필요한 중복 후보</div></div>
+    </div>
+    <div class="grp"><div class="gh">사용자 기록</div>
+      <div class="tbl"><div class="tn">reading_state</div><div class="cols"><span class="pk fk">document_id PK·FK</span><br>read_status<br>saved · favorite<br>read_later</div><div class="d">읽기 상태·보관·즐겨찾기</div></div>
+      <div class="tbl"><div class="tn">user_note</div><div class="cols"><span class="pk fk">document_id PK·FK</span><br>text · version</div><div class="d">자료별 메모(버전)</div></div>
+      <div class="tbl"><div class="tn">document_topic</div><div class="cols"><span class="fk">document_id FK</span><br><span class="fk">topic_id FK</span> · active</div><div class="d">자료 ↔ 주제 보관함 (N:M)</div></div>
+    </div>
+    <div class="grp"><div class="gh">AI 분석</div>
+      <div class="tbl"><div class="tn">ai_job</div><div class="cols"><span class="pk">id PK</span><br><span class="fk">document_id FK</span><br>status · model<br>source_hash<br>input_type<br>result_json<br>error_code</div><div class="d">자료별 AI 분석 작업·결과</div></div>
+      <div class="tbl"><div class="tn">topic_brief</div><div class="cols"><span class="pk">id PK</span><br>snapshot_json<br>question<br>synthesis_status<br>synthesis_json</div><div class="d">여러 자료 교차 정리</div></div>
+    </div>
+  </div>
+
+  <h3>주요 관계</h3>
+  <div class="grid2 small">
+    <ul class="clean">
+      <li><b>topic 1 : N search_run</b> — 한 주제에서 여러 번 검색</li>
+      <li><b>search_run N : M document</b> — search_hit가 연결 (순위·발췌문 보관)</li>
+      <li><b>document 1 : N document_url</b> — 주소가 달라도 같은 자료로 통합</li>
+    </ul>
+    <ul class="clean">
+      <li><b>document 1 : 1 reading_state / user_note</b> — 개인 기록</li>
+      <li><b>document N : M topic</b> — document_topic 주제 보관함</li>
+      <li><b>document 1 : N ai_job</b> — 본문 해시가 바뀌면 새 분석</li>
+    </ul>
+  </div>
+  <div class="callout small" style="margin-top:3mm"><b>무결성 보장</b> — CHECK 제약(상태값·길이), UNIQUE(정규화 URL), 부분 고유 인덱스(진행 중 검색 1개), 외래키 <code>ON DELETE RESTRICT</code>로 메모·보관 기록이 있는 자료가 실수로 지워지지 않도록 했습니다.</div>
+  <div class="foot"><span>04 · 데이터베이스 연동</span><span>9</span></div>
+</section>
+
+<!-- ============ 10. DB DYNAMIC ============ -->
+<section class="page">
+  <div class="kicker">04 · Database</div>
+  <div class="ptitle">DB 연동을 통한 동적 데이터 처리</div>
+  <p class="lead">Spring JDBC로 DB에 직접 SQL을 실행합니다. 조회(SELECT)뿐 아니라 등록·수정·삭제가 모든 메뉴에서 일어나며, 여러 테이블을 바꾸는 작업은 하나의 트랜잭션으로 묶습니다.</p>
+
+  <table>
+    <tr><th style="width:20%">사용자 동작</th><th class="c" style="width:9%">C</th><th class="c" style="width:9%">R</th><th class="c" style="width:9%">U</th><th class="c" style="width:9%">D</th><th>관련 테이블</th></tr>
+    <tr><td>검색 실행</td><td class="c check">●</td><td class="c check">●</td><td class="c check">●</td><td class="c"></td><td>search_run, search_hit, document, document_identity, document_url, provider_budget</td></tr>
+    <tr><td>주제 만들기·선택</td><td class="c check">●</td><td class="c check">●</td><td class="c"></td><td class="c"></td><td>topic</td></tr>
+    <tr><td>읽음·보관·즐겨찾기</td><td class="c check">●</td><td class="c check">●</td><td class="c check">●</td><td class="c"></td><td>reading_state</td></tr>
+    <tr><td>메모 작성</td><td class="c check">●</td><td class="c check">●</td><td class="c check">●</td><td class="c"></td><td>user_note</td></tr>
+    <tr><td>주제 보관함 변경</td><td class="c check">●</td><td class="c check">●</td><td class="c check">●</td><td class="c"></td><td>document_topic</td></tr>
+    <tr><td>AI 분석·요약 모음</td><td class="c check">●</td><td class="c check">●</td><td class="c check">●</td><td class="c"></td><td>ai_job, topic_brief</td></tr>
+    <tr><td>검색 이력 삭제</td><td class="c"></td><td class="c check">●</td><td class="c"></td><td class="c check">●</td><td>search_run, search_hit (기록 있는 자료는 보존)</td></tr>
+    <tr><td>통계 조회</td><td class="c"></td><td class="c check">●</td><td class="c"></td><td class="c"></td><td>search_run, search_hit, document, reading_state, document_topic, ai_job</td></tr>
+  </table>
+
+  <div class="grid2" style="margin-top:5mm">
+    <div>
+      <h3 style="margin-top:0">예시 ① 읽기 상태 저장 (UPSERT)</h3>
+<pre><span class="c">-- 처음이면 행 생성, 있으면 무시</span>
+<span class="k">INSERT INTO</span> reading_state(document_id, updated_at)
+<span class="k">VALUES</span>(?, ?)
+<span class="k">ON CONFLICT</span>(document_id) <span class="k">DO NOTHING</span>;
+<span class="c">-- 바뀐 항목만 갱신</span>
+<span class="k">UPDATE</span> reading_state
+   <span class="k">SET</span> favorite=?, updated_at=?
+ <span class="k">WHERE</span> document_id=?;</pre>
+    </div>
+    <div>
+      <h3 style="margin-top:0">예시 ② 주제별 읽음 통계</h3>
+<pre><span class="k">SELECT</span> count(*),
+  coalesce(sum(r.read_status=<span class="s">'READ'</span>),0),
+  coalesce(sum(r.saved),0),
+  coalesce(sum(r.favorite),0)
+<span class="k">FROM</span> document d
+<span class="k">LEFT JOIN</span> reading_state r <span class="k">ON</span> r.document_id=d.id
+<span class="k">WHERE EXISTS</span>(<span class="k">SELECT</span> 1 <span class="k">FROM</span> document_topic dt
+  <span class="k">WHERE</span> dt.document_id=d.id
+    <span class="k">AND</span> dt.topic_id=? <span class="k">AND</span> dt.active=1);</pre>
+    </div>
+  </div>
+
+  <h3>중복 정리 — 같은 자료는 한 번만</h3>
+  <div class="flow" style="margin-top:4mm">
+    <div class="st"><span class="n">1</span><b>URL 정규화</b>추적 파라미터 제거, 대소문자·슬래시 통일</div>
+    <div class="st"><span class="n">2</span><b>identity 조회</b>document_identity에 같은 정규화 URL이 있으면 기존 자료</div>
+    <div class="st"><span class="n">3</span><b>본문 해시</b>주소가 달라도 본문 해시가 같으면 확정 중복</div>
+    <div class="st"><span class="n">4</span><b>후보 기록</b>제목·날짜만 같으면 duplicate_candidate로 검토 대기</div>
+  </div>
+  <div class="foot"><span>04 · 데이터베이스 연동</span><span>10</span></div>
+</section>
+
+<!-- ============ 11. UI ============ -->
+<section class="page">
+  <div class="kicker">05 · User Interface</div>
+  <div class="ptitle">편리한 사용자 인터페이스</div>
+  <p class="lead">CSS로 일관된 디자인 시스템을 만들고, JavaScript(TypeScript/React)로 페이지 새로고침 없이 동작하는 상호작용을 구현했습니다.</p>
+
+  <div class="grid2">
+    <div class="card">
+      <h4>CSS — 약 1,070줄, 화면별 9개 파일</h4>
+      <ul class="clean small">
+        <li><b>CSS 변수(디자인 토큰)</b>로 색상·간격·모서리 통일 — 보라색 강조, 상태별 색(완료 초록, 중복 주황)</li>
+        <li><b>Grid/Flex 레이아웃</b> — 사이드바 + 본문 + 오른쪽 요약 3단 구성</li>
+        <li><b>반응형</b> — 760px 이하에서 메뉴·검색 폼을 세로로 재배치</li>
+        <li>긴 한글 제목 말줄임, 카드 너비 넘침 방지</li>
+        <li><code>readability.css</code>로 본문 줄 간격·글자 크기 조정</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>JavaScript(TypeScript) — 약 3,550줄</h4>
+      <ul class="clean small">
+        <li><b>비동기 통신</b> — fetch 기반 API 클라이언트, React Query 캐시</li>
+        <li><b>자동 폴링</b> — 검색·AI 작업이 끝날 때까지 상태를 주기적으로 갱신</li>
+        <li><b>즉시 반영</b> — 읽기 상태·메모 저장 응답으로 캐시를 바로 갱신해 다른 화면도 동시에 바뀜</li>
+        <li><b>한글 입력 배려</b> — IME 조합 중에는 Enter로 전송되지 않음</li>
+        <li>최근 검색어·필터를 localStorage에 기억</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>상태를 명확하게 보여주는 화면</h3>
+  <div class="grid3">
+    <div class="card soft small"><span class="tag n">로딩</span><p style="margin:1.5mm 0 0">“리서치 피드를 준비하고 있습니다…” 같은 문장형 안내와 스피너</p></div>
+    <div class="card soft small"><span class="tag a">빈 결과</span><p style="margin:1.5mm 0 0">결과 0건일 때 이유와 다음 행동(다른 검색어, 주제 만들기)을 함께 제시</p></div>
+    <div class="card soft small"><span class="tag" style="background:#fde8e8;color:#b42323">오류</span><p style="margin:1.5mm 0 0">서버 오류 코드를 한국어 메시지로 변환, 화면 단위 오류 경계로 전체가 멈추지 않음</p></div>
+  </div>
+
+  <div class="grid2" style="margin-top:5mm;grid-template-columns:1.25fr 1fr">
+    <div>
+      <div class="shot"><img src="../최종발표/화면캡처/07e-detail-grid-new.png"></div>
+      <div class="cap">AI 구조화 요약 — 핵심 주장·직접 근거·한계를 카드 그리드로 분리</div>
+    </div>
+    <div>
+      <div class="shot"><img src="../최종발표/화면캡처/04d-brief-common-narrow.png"></div>
+      <div class="cap">좁은 화면에서의 요약 모음 — 근거 번호 배지와 탭</div>
+    </div>
+  </div>
+  <div class="foot"><span>05 · 사용자 인터페이스</span><span>11</span></div>
+</section>
+
+<!-- ============ 12. VERIFY & RETRO ============ -->
+<section class="page">
+  <div class="kicker">06 · Verification</div>
+  <div class="ptitle">검증과 회고</div>
+  <p class="lead">기능이 “동작하는 것처럼 보이는” 데서 멈추지 않도록, 서버 기능마다 통합 테스트를 작성하고 주차별 검증 기록을 남겼습니다.</p>
+
+  <div class="grid3">
+    <div class="card" style="text-align:center"><div style="font-size:24pt;font-weight:900;color:var(--brand)">99</div><div class="small muted">JUnit 테스트 (19개 클래스)</div></div>
+    <div class="card" style="text-align:center"><div style="font-size:24pt;font-weight:900;color:var(--brand)">24</div><div class="small muted">REST API 엔드포인트</div></div>
+    <div class="card" style="text-align:center"><div style="font-size:24pt;font-weight:900;color:var(--brand)">13</div><div class="small muted">DB 테이블</div></div>
+  </div>
+
+  <h3>테스트 범위</h3>
+  <table>
+    <tr><th style="width:28%">테스트 클래스</th><th>검증 내용</th></tr>
+    <tr><td><code>DatabaseTest</code>, <code>DatabaseLockTest</code></td><td>마이그레이션 적용, 제약 조건, 동시 쓰기 시 잠금 처리</td></tr>
+    <tr><td><code>WorkflowTest</code>, <code>SearchConcurrencyTest</code></td><td>검색 → 저장 → 결과 조회 전체 흐름, 같은 검색 동시 요청 차단</td></tr>
+    <tr><td><code>IdentityTest</code></td><td>URL 정규화·본문 해시 기반 중복 판정</td></tr>
+    <tr><td><code>UserRecordsTest</code></td><td>읽기 상태·메모 버전 충돌·주제 연결</td></tr>
+    <tr><td><code>AiValidationTest</code>, <code>AiWorkflowTest</code></td><td>원문에 없는 인용을 거부하는지, AI 작업 상태 전이</td></tr>
+    <tr><td><code>StatsTest</code>, <code>ContentSafetyTest</code></td><td>기간별 집계 정확성, 내부망 주소·위험 콘텐츠 차단</td></tr>
+  </table>
+  <p class="small muted" style="margin-top:2mm">외부 API 대신 <code>FakeSearchProvider</code>를 주입해 네트워크 없이도 같은 결과로 반복 테스트할 수 있게 했습니다.</p>
+
+  <h3>개발 과정</h3>
+  <div class="flow" style="margin-top:4mm">
+    <div class="st"><span class="n">1</span><b>1주차</b>요구사항·ERD 초안·화면 스케치, 검색 API 검토</div>
+    <div class="st"><span class="n">2</span><b>2–6주차</b>검색·저장 API, 중복 정리, 읽기 기록</div>
+    <div class="st"><span class="n">3</span><b>7–9주차</b>Ollama 연동, 근거 검증, 통계</div>
+    <div class="st"><span class="n">4</span><b>10–12주차</b>요약 모음, UX 개선, 실사이트 검증</div>
+  </div>
+
+  <h3>배운 점과 개선 방향</h3>
+  <div class="grid2 small">
+    <div class="card soft"><h4>배운 점</h4><ul class="clean">
+      <li>오래 걸리는 작업은 <b>요청-응답과 분리</b>해야 화면이 멈추지 않는다.</li>
+      <li>DB 제약 조건과 트랜잭션이 있으면 코드 실수가 <b>데이터 오염으로 번지지 않는다</b>.</li>
+      <li>AI 결과는 “그럴듯함”보다 <b>검증 가능함</b>이 중요하다.</li>
+    </ul></div>
+    <div class="card soft"><h4>개선 방향</h4><ul class="clean">
+      <li>네이버 등 검색 제공자 추가</li>
+      <li>임베딩 기반 비슷한 자료 추천</li>
+      <li>주간 자동 브리핑, 내보내기(Markdown/PDF)</li>
+    </ul></div>
+  </div>
+  <div class="foot"><span>06 · 검증과 회고</span><span>12</span></div>
+</section>
+
+</body>
+</html>
